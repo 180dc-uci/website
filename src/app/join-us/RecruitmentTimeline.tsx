@@ -10,18 +10,30 @@ interface Ev {
     submissionLink?: string; inviteOnly?: boolean; highlight?: boolean; group?: string;
 }
 
-export default function RecruitmentTimeline({events, open}: { events: Ev[]; open: boolean }) {
+interface Cycle {
+    open: boolean; closedTitle: string; closedMessage: string; instagramUrl: string;
+}
+
+export default function RecruitmentTimeline({events, cycle}: { events: Ev[]; cycle: Cycle }) {
+    const {open, closedTitle, closedMessage, instagramUrl} = cycle;
     return (
         <section id="timeline" className="bg-fog py-20 lg:py-28 scroll-mt-24">
             <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
                 <div className="lg:col-span-4">
                     <p className="eyebrow text-brand-deep">Timeline</p>
-                    <h2 className="display mt-4 text-4xl md:text-5xl">How recruiting runs</h2>
+                    <h2 className="display mt-4 text-4xl md:text-5xl">Recruitment Timeline</h2>
                     <p className="text-slate mt-6">Recruiting opens with info sessions, followed by an application and two rounds of interviews.</p>
                 </div>
                 <MotionConfig reducedMotion="user">
                     <div className="lg:col-span-8">
-                        <ol className="space-y-3">
+                        {!open && (
+                            <div className="border-t border-line pt-6 text-right">
+                                <h3 className="display text-2xl">{closedTitle}</h3>
+                                <p className="mt-3 ml-auto max-w-lg text-slate">{closedMessage}</p>
+                                <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="pill pill-ink mt-5">Follow @180dcuci</a>
+                            </div>
+                        )}
+                        {open && <ol className="space-y-3">
                         {events.map((e, i) => (
                             <React.Fragment key={e.date + e.title}>
                                 {e.group && e.group !== events[i - 1]?.group && (
@@ -50,7 +62,7 @@ export default function RecruitmentTimeline({events, open}: { events: Ev[]; open
                                             <a href={e.link} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-ink underline underline-offset-4 hover:text-brand-deep">{e.linkLabel ?? 'Details'} <span aria-hidden="true">→</span></a>
                                         )}
                                         {e.submissionLink !== undefined && (
-                                            open && e.submissionLink
+                                            e.submissionLink
                                                 ? <a href={e.submissionLink} target="_blank" rel="noopener noreferrer" className="pill pill-brand mt-4">Open the application <span aria-hidden="true">→</span></a>
                                                 : <p className="mt-4 text-sm font-semibold text-white/60">The application opens at the start of the cycle.</p>
                                         )}
@@ -58,7 +70,7 @@ export default function RecruitmentTimeline({events, open}: { events: Ev[]; open
                                 </motion.li>
                             </React.Fragment>
                         ))}
-                        </ol>
+                        </ol>}
                         <p className="mt-8 text-slate">More questions? <Link href="/join-us/faq" className="font-semibold text-ink underline underline-offset-4 hover:text-brand-deep">Read the FAQ <span aria-hidden="true">→</span></Link></p>
                     </div>
                 </MotionConfig>

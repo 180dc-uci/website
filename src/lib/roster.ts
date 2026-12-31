@@ -6,7 +6,7 @@ export type RosterRow = Record<string, string>;
 
 const ROSTER_CSV_URL =
     process.env.NEXT_PUBLIC_ROSTER_CSV_URL ||
-    "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQClsy4nUnoM8sL5ujmgcMWazD77YEQWMwzJOkyw7y8GAGDew9j-0nRkrZIDeHIWd6XwM07KdDQMVN/pub?output=csv";
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vR5_8TanAn0cm-ssdJn-ZZmH3SiMrfWba4EGogUgoVsHKUEf2c7pv9HkffDbWDQoiXZMH_hotL2dF70/pub?gid=0&single=true&output=csv";
 
 // Splits one CSV line, honoring "quoted, fields" and "" escapes.
 function splitRow(line: string): string[] {

@@ -23,7 +23,7 @@ export const engagement = [
 
 // Every client logo in /public/images/clients, for the wall on Services.
 export const allClients = [
-    "BenNJerrys", "UnitedWay", "RonaldMcDonaldHouse", "SublimeSystems", "SpecialOlympicsSouthernCalifornia", "GuideDogsOfAmerica", "BestBuddies",
+    "BenNJerrys", "LosAngelesTimes", "CharityWater", "UnitedWay", "RonaldMcDonaldHouse", "SublimeSystems", "SpecialOlympicsSouthernCalifornia", "GuideDogsOfAmerica", "BestBuddies",
     "AlzheimersOC", "BBBSOC", "AutismPartnershipFoundation", "CASAOC", "BoysHopeGirlsHope", "CatalystFamilyInc",
     "ActionAllianceFoundation", "AllPeople", "AQuarterBlue", "ArtsForAll", "BarksOfLove", "BOSSInc", "BeyondBlindness",
     "BreastCancerAngels", "BridgeToConnect", "BuildingSkillsPartnership", "CasaTeresa", "CooperacionSantaAna", "DreamsforSchools",
@@ -41,13 +41,28 @@ export const memberBenefits = [
 ];
 
 // Set once per recruiting cycle. The Join page keys off it.
-export const CYCLE = {label: "Fall 2026 recruitment", open: true};
+export {default as CYCLE} from "./recruitmentCycle.json";
 
 // Twelve to spotlight on Services; the rest are summarized as a count.
 export const featuredClients = [
-    "BenNJerrys", "UnitedWay", "RonaldMcDonaldHouse", "SublimeSystems", "SpecialOlympicsSouthernCalifornia", "GuideDogsOfAmerica",
-    "AlzheimersOC", "BBBSOC", "AutismPartnershipFoundation", "CASAOC", "BoysHopeGirlsHope", "CatalystFamilyInc",
-];
+    "BenNJerrys", "LosAngelesTimes", "SublimeSystems", "RonaldMcDonaldHouse", "CharityWater", "UnitedWay",
+    "Greenly", "SpecialOlympicsSouthernCalifornia", "BBBSOC", "CatalystFamilyInc", "Pathpoint", "BestBuddies",
+] as const;
+
+export const featuredClientNames: Record<typeof featuredClients[number], string> = {
+    BenNJerrys: "Ben & Jerry's",
+    LosAngelesTimes: "Los Angeles Times",
+    SublimeSystems: "Sublime Systems",
+    RonaldMcDonaldHouse: "Ronald McDonald House",
+    CharityWater: "charity: water",
+    UnitedWay: "United Way",
+    Greenly: "Greenly",
+    SpecialOlympicsSouthernCalifornia: "Special Olympics Southern California",
+    BBBSOC: "Big Brothers Big Sisters of Orange County",
+    CatalystFamilyInc: "Catalyst Family Inc.",
+    Pathpoint: "PathPoint",
+    BestBuddies: "Best Buddies",
+};
 
 // Recruiting FAQ, shown at /join-us/faq. Items marked TODO need exec-board confirmation before launch.
 export const joinFaqs = [

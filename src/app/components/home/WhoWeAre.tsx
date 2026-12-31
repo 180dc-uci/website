@@ -19,7 +19,7 @@ export default function WhoWeAre() {
                         <div key={ci} className={`flex flex-col gap-3 ${ci === 1 ? 'mt-10' : ci === 2 ? 'mt-4' : ''}`}>
                             {col.map(p => (
                                 <div key={p.file} className={`relative rounded-2xl overflow-hidden bg-fog ${p.ratio}`}>
-                                    <Image src={`/images/collage/${p.file}`} alt={p.alt} fill sizes="(max-width: 1024px) 33vw, 200px" className="object-cover"/>
+                                    <Image src={`/images/collage/${p.file}`} alt={p.alt} fill quality={90} sizes="(max-width: 1023px) 33vw, 200px" className="object-cover"/>
                                 </div>
                             ))}
                         </div>

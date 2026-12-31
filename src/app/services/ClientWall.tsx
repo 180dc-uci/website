@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import SectionHead from '@/app/components/ui/SectionHead';
-import {featuredClients} from '@/data/siteData';
+import {featuredClients, featuredClientNames} from '@/data/siteData';
 
 export default function ClientWall() {
     return (
@@ -14,7 +14,7 @@ export default function ClientWall() {
                 <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-x-4 gap-y-0">
                     {featuredClients.map(name => (
                         <li key={name} className="relative h-32">
-                            <Image src={`/images/clients/${name}.webp`} alt={name.replace(/([a-z])([A-Z])/g, '$1 $2')} fill sizes="12vw" className="object-contain client-logo"/>
+                            <Image src={`/images/clients/${name}.webp`} alt={featuredClientNames[name]} fill sizes="(max-width: 640px) 33vw, (max-width: 768px) 25vw, (max-width: 1280px) 16vw, 190px" className="object-contain client-logo"/>
                         </li>
                     ))}
                 </ul>

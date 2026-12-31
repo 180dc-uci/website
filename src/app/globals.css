@@ -24,6 +24,21 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Minimal scrollbars everywhere: thin line-coloured thumb, no track. */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+}
+*:hover { scrollbar-color: #C3CCC1 transparent; }
+
+/* Safari (no scrollbar-color support yet) */
+@supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C3CCC1; }
+}
+
 @layer components {
     /* Display type: heavy, tight. Every h1/h2/h3 and stat number. */
     .display { font-family: var(--font-inter-tight), system-ui, sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 1; }

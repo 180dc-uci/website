@@ -78,7 +78,7 @@ export const recruitmentTimelineEvents: RecruitmentEvent[] = [
         icon: Calendar,
         highlight: true,
         description: 'Submit your application to be considered for 180DC membership. Our application collects basic information, short essays, and relevant documents such as your resume and transcript.',
-        // TODO add the application URL here, then set CYCLE.open to true in siteData.ts.
+        // Add the application URL here, then set open to true in recruitmentCycle.json.
         submissionLink: 'https://airtable.com/app0gcJj3KThEFsld/paguyQ9DKewVMW4Dl/form',
     },
     {

@@ -10,7 +10,7 @@ export default function InsideStrip() {
             <div className="marquee !gap-4" style={{animationDuration: '60s'}}>
                 {photos.map((p, i) => (
                     <div key={i} className="relative w-72 h-96 rounded-2xl shrink-0 overflow-hidden bg-fog">
-                        <Image src={`/images/collage/${p.file}`} alt={i < insidePhotos.length ? p.alt : ''} fill sizes="288px" className="object-cover"/>
+                        <Image src={`/images/collage/${p.file}`} alt={i < insidePhotos.length ? p.alt : ''} fill quality={90} sizes="288px" className="object-cover"/>
                     </div>
                 ))}
             </div>

@@ -1,25 +1,27 @@
 // All homepage copy lives here. Edit words without touching components.
+import {featuredClients, featuredClientNames} from './siteData';
+import marqueeLogoDimensions from './marqueeLogoDimensions.json';
+
+export const homeHero = {
+    eyebrow: "UC Irvine · Est. 2017",
+    titleFirstLine: "180 Degrees",
+    titleSecondLine: "Consulting",
+    titleAccent: "UCI",
+    description: "A consulting practice at UC Irvine, advising companies, startups, and nonprofits across industries since 2017.",
+    clientsLabel: "Selected Clients",
+};
 
 export const heroStats = [
     {value: "50", suffix: "+", label: "client organizations"},
     {value: "5k", suffix: "+", label: "consulting hours delivered"},
-    {value: "9", label: "years on campus"},
+    {value: "10", suffix: "+", label: "years on campus"},
 ];
 
-// Transparent-background client logos that survive the white filter in the hero marquee. Files in /public/images/clients.
-export const marqueeClients = [
-    {file: "BenNJerrys.webp", name: "Ben & Jerry's"},
-    {file: "UnitedWay.webp", name: "United Way"},
-    {file: "RonaldMcDonaldHouse.webp", name: "Ronald McDonald House"},
-    {file: "SublimeSystems.webp", name: "Sublime Systems"},
-    {file: "SpecialOlympicsSouthernCalifornia.webp", name: "Special Olympics Southern California"},
-    {file: "GuideDogsOfAmerica.webp", name: "Guide Dogs of America"},
-    {file: "CASAOC.webp", name: "CASA of Orange County"},
-    {file: "AlzheimersOC.webp", name: "Alzheimer's Orange County"},
-    {file: "BBBSOC.webp", name: "Big Brothers Big Sisters of Orange County"},
-    {file: "Pathpoint.webp", name: "Pathpoint"},
-    {file: "KidworksOC.webp", name: "KidWorks"},
-];
+// Cropped, 2× carousel assets are sized by their visible artwork.
+export const marqueeClients = featuredClients.map(client => ({
+    file: `${client}.webp`, name: featuredClientNames[client],
+    ...marqueeLogoDimensions[client],
+}));
 
 export const practices = [
     {title: "Strategy", blurb: "Comprehensive plans aligned with your mission.", tags: ["Business strategy", "Project feasibility", "Fee-based modeling"]},

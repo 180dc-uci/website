@@ -23,7 +23,7 @@ export default function JoinPage() {
                 {applyEvent?.submissionLink && CYCLE.open
                     ? <a href={applyEvent.submissionLink} target="_blank" rel="noopener noreferrer" className="pill pill-brand">Apply now <span aria-hidden="true">→</span></a>
                     : <a href="#timeline" className="pill pill-brand">See the timeline <span aria-hidden="true">→</span></a>}
-                <a href="https://www.instagram.com/180dcuci/" target="_blank" rel="noopener noreferrer" className="pill pill-ghost">Follow for dates</a>
+                <a href={CYCLE.instagramUrl} target="_blank" rel="noopener noreferrer" className="pill pill-ghost">Follow for dates</a>
             </PageHeader>
 
             {/* Membership: photo strip first, then what it involves. */}
@@ -47,7 +47,7 @@ export default function JoinPage() {
             </section>
 
             {/* Icon components in the data can't cross the server->client boundary. */}
-            <RecruitmentTimeline events={recruitmentTimelineEvents.map(({icon: _icon, ...e}) => e)} open={CYCLE.open}/>
+            <RecruitmentTimeline events={recruitmentTimelineEvents.map(({icon: _icon, ...e}) => e)} cycle={CYCLE}/>
 
             <section className="py-20 lg:py-28">
                 <div className="mx-auto max-w-7xl px-6 lg:px-10">
